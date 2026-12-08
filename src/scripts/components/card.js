@@ -1,5 +1,7 @@
-export const likeCard = (likeButton) => {
+export const likeCard = (likeButton, likeCount) => {
   likeButton.classList.toggle("card__like-button_is-active");
+  const isActive = likeButton.classList.contains("card__like-button_is-active");
+  likeCount.textContent = Number(likeCount.textContent) + (isActive ? 1 : -1);
 };
 
 export const deleteCard = (cardElement) => {
@@ -19,6 +21,7 @@ export const createCardElement = (
 ) => {
   const cardElement = getTemplate();
   const likeButton = cardElement.querySelector(".card__like-button");
+  const likeCount = cardElement.querySelector(".card__like-count");
   const deleteButton = cardElement.querySelector(".card__control-button_type_delete");
   const cardImage = cardElement.querySelector(".card__image");
 
@@ -27,7 +30,7 @@ export const createCardElement = (
   cardElement.querySelector(".card__title").textContent = data.name;
 
   if (onLikeIcon) {
-    likeButton.addEventListener("click", () => onLikeIcon(likeButton));
+    likeButton.addEventListener("click", () => onLikeIcon(likeButton, likeCount));
   }
 
   if (onDeleteCard) {
